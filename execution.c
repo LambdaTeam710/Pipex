@@ -34,8 +34,22 @@ int	run_pipex(t_pipex	*pipex)
 	}
 	if (pipex->pid1 == 0)
 	{
+		close(pipex->fd_out);
 		close(pipex->pipefd[0]);
+		if (dup2(pipex->fd_in, STDIN_FILENO) == -1)
+			exit(FAILURE);
+		if (dup2(pipex->pipefd[1], STDOUT_FILENO) == -1)
+			exit(FAILURE);
+		close(pipex->fd_in);
 		close(pipex->pipefd[1]);
+		pipex->bytes_read = read(STDIN_FILENO, pipex->buff, sizeof(pipex->buff));
+		if (pipex->bytes_read == -1)
+			exit(FAILURE);
+		if (pipex->bytes_read > 0)
+		{
+			if (write(STDOUT_FILENO, pipex->buff, pipex->bytes_read) == -1)
+				exit(FAILURE);
+		}
 		exit(SUCCESS);
 	}
 
@@ -52,8 +66,22 @@ int	run_pipex(t_pipex	*pipex)
 	}
 	if (pipex->pid2 == 0)
 	{
-		close(pipex->pipefd[0]);
+		close(pipex->fd_in);
 		close(pipex->pipefd[1]);
+		if (dup2(pipex->fd_out, STDOUT_FILENO) == -1)
+			exit(FAILURE);
+		if (dup2(pipex->pipefd[0], STDIN_FILENO) == -1)
+			exit(FAILURE);
+		close(pipex->fd_out);
+		close(pipex->pipefd[0]);
+		pipex->bytes_read = read(STDIN_FILENO, pipex->buff, sizeof(pipex->buff));
+		if (pipex->bytes_read == -1)
+			exit(FAILURE);
+		if (pipex->bytes_read > 0)
+		{
+			if (write(STDOUT_FILENO, pipex->buff, pipex->bytes_read) == -1)
+				exit(FAILURE);
+		}
 		exit(SUCCESS);
 	}
 

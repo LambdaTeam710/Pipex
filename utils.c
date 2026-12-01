@@ -4,7 +4,7 @@ void	array_free(char	**array)
 {
 	int	i;
 
-	if(array == NULL)
+	if (array == NULL)
 		return;
 	i = 0;
 

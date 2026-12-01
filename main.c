@@ -30,7 +30,7 @@ int	main(int	argc, char	**argv, char	**envp)
 		ft_putendl_fd(data.cmd1_args[i], 2);
 		i++;
 	}
-	i= 0;
+	i = 0;
 	while (data.cmd2_args && data.cmd2_args[i])
 	{
 		ft_putendl_fd(data.cmd2_args[i], 2);

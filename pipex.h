@@ -28,9 +28,13 @@ typedef struct s_pipex
 	pid_t	pid2;
 	char	buff[1024];
 	ssize_t	bytes_read;
+	char	**cmd1_args;
+	char	**cmd2_args;
 } t_pipex;
 
 //Function Prototypes
 int	run_pipex(t_pipex	*pipex);
+int	cmd_parsing(t_pipex	*pipex);
+void	array_free(char	**array);
 
 #endif

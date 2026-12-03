@@ -22,6 +22,9 @@ int	main(int	argc, char	**argv, char	**envp)
 	data.fd_out = -1;
 	data.cmd1_args = NULL;
 	data.cmd2_args = NULL;
+	data.envp = NULL;
+	data.cmd1_path = NULL;
+	data.cmd2_path = NULL;
 	if (cmd_parsing(&data) == FAILURE)
 		return (FAILURE);
 	i = 0;

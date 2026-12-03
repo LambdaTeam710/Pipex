@@ -1,7 +1,7 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 NAME = pipex
-SRCS = main.c execution.c parsing.c utils.c
+SRCS = main.c execution.c parsing.c utils.c path.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)

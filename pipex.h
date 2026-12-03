@@ -30,11 +30,15 @@ typedef struct s_pipex
 	ssize_t	bytes_read;
 	char	**cmd1_args;
 	char	**cmd2_args;
+	char	**envp;
+	char	*cmd1_path;
+	char	*cmd2_path;
 } t_pipex;
 
 //Function Prototypes
 int	run_pipex(t_pipex	*pipex);
 int	cmd_parsing(t_pipex	*pipex);
 void	array_free(char	**array);
+char	*path_resolv(char	*cmd, char	**envp);
 
 #endif

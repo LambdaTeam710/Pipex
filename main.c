@@ -41,6 +41,16 @@ int	main(int	argc, char	**argv, char	**envp)
 	}
 	data.envp = envp;
 	data.cmd1_path = path_resolv(data.cmd1_args[0], data.envp);
+	data.cmd2_path = path_resolv(data.cmd2_args[0], data.envp);
+	if (!data.cmd1_path || !data.cmd2_path)
+	{
+		perror("Command Not Found");
+		free(data.cmd1_path);
+		free(data.cmd2_path);
+		array_free(data.cmd1_args);
+		array_free(data.cmd2_args);
+		return (FAILURE);
+	}
 	i = 0;
 	while (data.cmd1_path[i])
 	{
@@ -48,23 +58,16 @@ int	main(int	argc, char	**argv, char	**envp)
 		i++;
 	}
 	ft_putchar_fd('\n', 2);
-	data.cmd2_path = path_resolv(data.cmd2_args[0], data.envp);
 	i = 0;
 	while (data.cmd2_path[i])
 	{
 		ft_putchar_fd(data.cmd2_path[i], 2);
 		i++;
 	}
-	if (!data.cmd1_path || !data.cmd2_path)
-	{
-		perror("ERROR RESOLVING PATH");
-		free(data.cmd1_path);
-		free(data.cmd2_path);
-		return (FAILURE);
-	}
+	ft_putchar_fd('\n', 2);
+	status = run_pipex(&data);
 	free(data.cmd1_path);
 	free(data.cmd2_path);
-	status = run_pipex(&data);
 	array_free(data.cmd1_args);
 	array_free(data.cmd2_args);
 	return (status);

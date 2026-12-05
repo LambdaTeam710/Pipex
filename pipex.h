@@ -26,8 +26,6 @@ typedef struct s_pipex
 	int	pipefd[2];
 	pid_t	pid1;
 	pid_t	pid2;
-	char	buff[1024];
-	ssize_t	bytes_read;
 	char	**cmd1_args;
 	char	**cmd2_args;
 	char	**envp;

@@ -42,15 +42,9 @@ int	run_pipex(t_pipex	*pipex)
 			exit(FAILURE);
 		close(pipex->fd_in);
 		close(pipex->pipefd[1]);
-		pipex->bytes_read = read(STDIN_FILENO, pipex->buff, sizeof(pipex->buff));
-		if (pipex->bytes_read == -1)
-			exit(FAILURE);
-		if (pipex->bytes_read > 0)
-		{
-			if (write(STDOUT_FILENO, pipex->buff, pipex->bytes_read) == -1)
-				exit(FAILURE);
-		}
-		exit(SUCCESS);
+		execve(pipex->cmd1_path, pipex->cmd1_args, pipex->envp);
+		perror("Error Executing command 1");
+		exit(FAILURE);
 	}
 
 	pipex->pid2 = fork();
@@ -74,15 +68,9 @@ int	run_pipex(t_pipex	*pipex)
 			exit(FAILURE);
 		close(pipex->fd_out);
 		close(pipex->pipefd[0]);
-		pipex->bytes_read = read(STDIN_FILENO, pipex->buff, sizeof(pipex->buff));
-		if (pipex->bytes_read == -1)
-			exit(FAILURE);
-		if (pipex->bytes_read > 0)
-		{
-			if (write(STDOUT_FILENO, pipex->buff, pipex->bytes_read) == -1)
-				exit(FAILURE);
-		}
-		exit(SUCCESS);
+		execve(pipex->cmd2_path, pipex->cmd2_args, pipex->envp);
+		perror("Error Executing Command 2");
+		exit(FAILURE);
 	}
 
 	else

@@ -2,6 +2,9 @@
 
 int	run_pipex(t_pipex	*pipex)
 {
+	int	status1;
+	int	status2;
+
 	pipex->fd_in = open(pipex->infile, O_RDONLY);
 	if (pipex->fd_in == -1)
 	{
@@ -77,10 +80,21 @@ int	run_pipex(t_pipex	*pipex)
 	{
 		close(pipex->pipefd[0]);
 		close(pipex->pipefd[1]);
-		waitpid(pipex->pid1, NULL, 0);
-		waitpid(pipex->pid2, NULL, 0);
 		close(pipex->fd_in);
 		close(pipex->fd_out);
+		if (waitpid(pipex->pid1, &status1, 0) < 0)
+		{
+			waitpid(pipex->pid2, &status2, 0);
+			return (FAILURE);
+		}
+		if (waitpid(pipex->pid2, &status2, 0) < 0)
+			return (FAILURE);
+		if (WIFEXITED(status2))
+			return (WEXITSTATUS(status2));
+		if (WIFSIGNALED(status2))
+			return (128 + WTERMSIG(status2));
+		else
+			return (FAILURE);
+			
 	}
-	return (SUCCESS);
 }

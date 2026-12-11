@@ -1,7 +1,9 @@
+```text
 ┌────────────────────────────────────────────┐
 │ λ By: Oussama_ES-SλIDY - LambdaTeam710     │
 │ self-taught C / systems engineer           │
 └────────────────────────────────────────────┘
+```
 
 > This is my personal completed project. Please do not copy it for evaluation.
 

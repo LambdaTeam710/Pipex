@@ -302,4 +302,3 @@ Just do not submit it as your own evaluation work.
 ---
 
 Made With ❤️ By `LambdaTeam710`
-```

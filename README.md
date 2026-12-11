@@ -108,7 +108,7 @@ Under the hood, the program follows this execution flow:
 
 ### Libft Functions Used
 
-This project relies on my own custom **Libft** (available on my GitHub). 
+This project relies on my own custom **Libft** (available on my GitHub : [libft](https://github.com/LambdaTeam710/libft)). 
 
 Key functions used in Pipex:
 

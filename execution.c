@@ -4,6 +4,7 @@ int	run_pipex(t_pipex	*pipex)
 {
 	int	status1;
 	int	status2;
+	int	err;
 
 	pipex->fd_in = open(pipex->infile, O_RDONLY);
 	if (pipex->fd_in == -1)
@@ -46,7 +47,12 @@ int	run_pipex(t_pipex	*pipex)
 		close(pipex->fd_in);
 		close(pipex->pipefd[1]);
 		execve(pipex->cmd1_path, pipex->cmd1_args, pipex->envp);
+		err = errno;
 		perror("Error Executing command 1");
+		if (err == ENOENT)
+			exit(127);
+		if (err == EACCES || err == EISDIR)
+			exit(126);
 		exit(FAILURE);
 	}
 
@@ -72,7 +78,12 @@ int	run_pipex(t_pipex	*pipex)
 		close(pipex->fd_out);
 		close(pipex->pipefd[0]);
 		execve(pipex->cmd2_path, pipex->cmd2_args, pipex->envp);
+		err = errno;
 		perror("Error Executing Command 2");
+		if (err == ENOENT)
+			exit(127);
+		if (err == EACCES || err == EISDIR)
+			exit(126);
 		exit(FAILURE);
 	}
 

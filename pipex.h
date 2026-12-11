@@ -13,6 +13,7 @@
 #include <sys/wait.h>
 #include <sys/types.h>
 #include <stdio.h>
+#include <errno.h>
 
 //Pipex Data Struct
 typedef struct s_pipex

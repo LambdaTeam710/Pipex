@@ -18,7 +18,7 @@ static char	*build_path(char	*dir, char	*cmd)
 char	*path_resolv(char	*cmd, char	**envp)
 {
 	int	i;
-	int	l;
+	int	j;
 	char	*temp_path;
 	char	**temp_envp;
 
@@ -50,17 +50,17 @@ char	*path_resolv(char	*cmd, char	**envp)
 				temp_envp = ft_split(envp[i] + 5, ':');
 				if (!temp_envp)
 					return (NULL);
-				l = 0;
-				while (temp_envp[l])
+				j = 0;
+				while (temp_envp[j])
 				{
-					temp_path = build_path(temp_envp[l], cmd);
+					temp_path = build_path(temp_envp[j], cmd);
 					if (temp_path && access(temp_path, F_OK | X_OK) == 0)
 					{
 						array_free(temp_envp);
 						return (temp_path);
 					}
 					free(temp_path);
-					l++;
+					j++;
 				}
 				array_free(temp_envp);
 				return (NULL);
